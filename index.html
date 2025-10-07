@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Enhanced Mini Football Prototype</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="wrap">
+        <canvas id="game" width="1000" height="640"></canvas>
+        <div class="hud">
+            <h1>Enhanced Mini Football — Prototype</h1>
+
+            <div class="stat">
+                <div class="score" id="score">0 — 0</div>
+                <div class="stat-right">
+                    <div id="time">03:00</div>
+                    <div class="small">Match time</div>
+                </div>
+            </div>
+
+            <div class="controls">
+                <div class="small">
+                    <b>Controls (keyboard)</b><br>
+                    Move: <code>W A S D</code> • Pass: <code>E</code> • Shoot: <code>Space</code> • Sprint: <code>Shift</code> • Toggle Pause: <code>P</code> • <b>Tackle:</b> <code>T</code>
+                </div>
+                <div class="toggle">
+                    <label>
+                        <input id="enableTouch" type="checkbox"> Enable touch controls
+                    </label>
+                </div>
+                <div class="note small">
+                    Gamepad supported (connect and press any button). Use thumbstick to move; A to pass, B to shoot.
+                </div>
+            </div>
+
+            <div class="whitebox">
+                <div class="small"><b>Player info</b></div>
+                <div id="playerInfo" class="small muted">Stamina: — | Speed: —</div>
+
+                <div class="legend">
+                    <div class="dot blue"></div>
+                    <div class="small">Your team</div>
+                </div>
+                <div class="legend">
+                    <div class="dot red"></div>
+                    <div class="small">Opponents</div>
+                </div>
+
+                <!-- inside your existing HUD in index.html, replace or add these lines where buttons are -->
+                <div class="btn-row">
+                    <button id="startBtn" type="button">Start Match</button>
+                    <button id="restart" type="button">Restart Match</button>
+                    <button id="replayBtn" type="button">Play Replay</button>
+                    <button id="aiToggle" type="button">Auto Play: OFF</button>
+                    <button id="modeBtn" type="button">Mode: HUMANvAI</button>
+
+                </div>
+
+                <div class="desc small">
+                    Controls: Move: <code>W A S D</code> or <code>Arrow keys</code> • Pass: <code>E</code> • Shoot: <code>Space</code> • Sprint: <code>Shift</code> • Toggle Pause: <code>P</code><br>
+                    Select player to control: press number <code>1–11</code> (top row or numpad). Pressing a number makes that player the human-controlled one. Press <code>Auto Play</code> to let AI run the whole match.
+                </div>
+
+            </div>
+
+            <div class="desc small">
+                This enhanced prototype includes: sprite-like animations, stamina (sprint & recover), improved AI (marking/passing/through-balls), gamepad & touch support, better physics (collision resolution + spin), camera follow, simple replay buffer, WebAudio beeps, and speech announcer for goals. Code is commented for you to extend.
+            </div>
+
+            <div class="whitebox notes">
+                <b>Notes</b>
+                <div class="small">
+                    Open dev console to tweak <code>gameConfig</code> and inspect <code>window.gameState</code>.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="pitch.js"></script>
+    <script src="players.js"></script>
+    <script src="game.js"></script>
+    <script src="game_control.js"></script>
+
+</body>
+
+</html>
